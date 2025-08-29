@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <title>Indexページ</title>
+    <%- include("./head"); %>
+</head>
+<body>
+    <!-- <header>Header</header> -->
+     <%- include("./header"); %>
+    <main>
+     <div>
+      <% allBlogs.forEach((blog) => { %>
+        <div>
+        <a href="blog/<%= blog._id %>">
+            <img src="/public/images<%= blog.image %>" alt="blog-image"/>
+         <div>
+          <h2><%= blog.title %></h2>
+          <p><%= blog.summary %></p>
+         </div>
+        </a>
+        </div>
+       <% }) %>
+     </div>
+    </main>
+    <!-- <footer>Footer</footer> -->
+     <%- include("./footer"); %>
+</body>
+</html>
